@@ -6,13 +6,14 @@ ADaFuSE retrieves images from an evolving dialogue and a diffusion-generated ill
 
 ## Set up BLIP and the data
 
-The training script imports BLIP's `models` package and opens `blip_my/configs/med_config.json`. From the repository root, clone BLIP under that name. Use a PyTorch environment with compatible torchvision, timm and Transformers versions for BLIP.
+Start with Python 3.10 and install a matching [PyTorch and torchvision build for your device](https://pytorch.org/get-started/locally/). The [root requirements file](requirements.txt) lists the project dependencies and the BLIP-compatible library versions. The training script also imports BLIP's source and reads `blip_my/configs/med_config.json`. From the ADaFuSE repository root, run
 
 ```bash
 git clone https://github.com/salesforce/BLIP.git blip_my
-python -m pip install -r blip_my/requirements.txt
-python -m pip install pandas openpyxl wandb tqdm
+git -C blip_my checkout 056a169437371659074aa2732649d5de3bffb4a8
+python -m pip install -r requirements.txt
 export PYTHONPATH="$PWD/blip_my${PYTHONPATH:+:$PYTHONPATH}"
+python train_adafuse.py --help
 ```
 
 | Input | Default path or format |
